@@ -41,6 +41,7 @@ in
         "nvim".source = mkSymlink ".config/nvim";
         "opencode".source = mkSymlink ".config/opencode";
         "pnpm".source = mkSymlink ".config/pnpm";
+        "rex".source = mkSymlink ".config/rex";
         "starship.toml".source = mkSymlink ".config/starship.toml";
         "tmux".source = mkSymlink ".config/tmux";
         "uv".source = mkSymlink ".config/uv";
