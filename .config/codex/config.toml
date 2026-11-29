@@ -9,6 +9,9 @@ allow_login_shell = true
 sandbox_mode = "workspace-write"
 web_search = "live"
 
+[tui]
+collapse_turn_details = true
+
 [shell_environment_policy]
 inherit = "all"
 ignore_default_excludes = true
