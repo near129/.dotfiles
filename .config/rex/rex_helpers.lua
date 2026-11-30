@@ -2,8 +2,11 @@ local M = {
   terminal_creator = 'com.superlogical.terminal',
 }
 
-function M.exec(argv)
-  return assert(rex.exec(argv, { timeout = 10 }))
+-- The Rex server runs with a minimal PATH, so callers pass the search path explicitly.
+-- rex.exec resolves argv[1] with env.PATH and keeps the rest of the environment.
+function M.exec(argv, path)
+  assert(type(path) == 'string' and path ~= '', 'exec requires a non-empty PATH')
+  return assert(rex.exec(argv, { timeout = 10, env = { PATH = path } }))
 end
 
 function M.basename(path)
