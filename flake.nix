@@ -13,6 +13,18 @@
     };
     treefmt-nix.url = "github:numtide/treefmt-nix";
     systems.url = "github:nix-systems/default";
+    agent-skills = {
+      url = "github:Kyure-A/agent-skills-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    yomiyasu = {
+      url = "github:nanaism/yomiyasu";
+      flake = false;
+    };
+    modern-web-guidance = {
+      url = "github:GoogleChrome/modern-web-guidance";
+      flake = false;
+    };
   };
 
   nixConfig = {
@@ -35,6 +47,13 @@
       ...
     }:
     let
+      agentSkills = import ./modules/home-manager/agent-skills.nix { inherit inputs; };
+      withAgentSkills = profile: {
+        imports = [
+          profile
+          agentSkills
+        ];
+      };
       # Nixpkgs 26.11 no longer supports Intel macOS.
       eachSystem = nixpkgs.lib.genAttrs (
         builtins.filter (system: system != "x86_64-darwin") (import systems)
@@ -48,6 +67,7 @@
         modules = [
           home-manager.darwinModules.home-manager
           ./configurations/default/darwin.nix
+          { home-manager.users.near129.imports = [ agentSkills ]; }
         ];
       };
       homeConfigurations.near129 = home-manager.lib.homeManagerConfiguration {
@@ -55,7 +75,10 @@
           system = "aarch64-darwin";
           config.allowUnfree = true;
         };
-        modules = [ ./configurations/default/home-standalone.nix ];
+        modules = [
+          ./configurations/default/home-standalone.nix
+          agentSkills
+        ];
       };
       formatter = eachSystem (system: treefmtEval.${system}.config.build.wrapper);
       checks = eachSystem (system: {
@@ -63,9 +86,9 @@
         profiles = import ./tests/profiles.nix { inherit inputs system; };
       });
       homeModules = {
-        default = ./profiles/default/home.nix;
-        workstation = ./profiles/workstation/home.nix;
-        full = ./profiles/full/home.nix;
+        default = withAgentSkills ./profiles/default/home.nix;
+        workstation = withAgentSkills ./profiles/workstation/home.nix;
+        full = withAgentSkills ./profiles/full/home.nix;
         files = ./modules/home-manager/files.nix;
         fish = ./modules/home-manager/fish.nix;
         git = ./modules/home-manager/git.nix;

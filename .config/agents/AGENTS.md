@@ -38,9 +38,20 @@ Prefer modern CLI alternatives:
 - `fd` over `find`
 - `rg` over `grep`
 
-Use `rg` and `jq` to filter output and keep context concise.
+Use `rg` for filenames, literal text, and regular expressions. Use `ast-grep` for syntax-aware searches and rewrites, such as locating function calls by their argument structure.
+Use `jq` to filter JSON output and keep context concise.
 
 On macOS, delete files with `trash` instead of `rm` so they can be restored from the Trash.
+
+## External Systems
+
+Before taking any action on an external system that goes beyond reading, describe the action and its target and get the user's explicit approval. This includes creating, editing, or commenting on GitHub issues or pull requests, pushing commits, modifying cloud resources, and uploading files.
+
+## git-sync
+
+Before merging or rebasing, review the changes on both the target branch and the working branch relative to their merge base. Check whether the changes can coexist even when Git reports no conflicts.
+
+During the merge or rebase, ask the user only when the changes cannot coexist and a decision is needed about which specification or behavior to keep. If a force push is necessary, always use `--force-with-lease`.
 
 ## Working in a Worktree
 
