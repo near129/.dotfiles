@@ -1,8 +1,12 @@
--- File path copy commands
--- With a range (e.g. from visual mode), `:<start>-<end>` is appended
-
 local buffer_path = require('buffer_path')
 
+vim.api.nvim_create_user_command('ClipboardOsc52', function()
+  vim.g.clipboard = 'osc52'
+  vim.g.loaded_clipboard_provider = nil
+  vim.cmd.runtime('autoload/provider/clipboard.vim')
+end, { desc = 'Use the terminal clipboard via OSC 52 for this session' })
+
+-- With a range (e.g. from visual mode), `:<start>-<end>` is appended
 ---@param name string
 ---@param desc string
 ---@param format fun(path: string): string
