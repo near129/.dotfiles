@@ -3,7 +3,6 @@
   "env": {},
   "permissions": {
     "deny": ["Bash(sudo *)"],
-    "ask": ["Bash(git push *)", "Bash(rm *)"],
     "defaultMode": "auto"
   },
   "model": "opus",
@@ -23,15 +22,6 @@
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline.sh"
-  },
-  "enabledPlugins": {
-    "context7@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true,
-    "gopls-lsp@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true,
-    "lua-lsp@claude-plugins-official": true,
-    "skill-creator@claude-plugins-official": true,
-    "commit-commands@claude-plugins-official": true
   },
   "language": "日本語",
   "sandbox": {
@@ -84,5 +74,6 @@
   "effortLevel": "high",
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
-  "preferredNotifChannel": "ghostty"
+  "preferredNotifChannel": "ghostty",
+  "autoContinueAtUsageLimit": true
 }
