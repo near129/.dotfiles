@@ -67,7 +67,8 @@
         "~/.cache/nix",
         "~/.local/share/direnv",
         "~/.terraform.d",
-        "~/Library/Caches/ms-playwright"
+        "~/Library/Caches/ms-playwright",
+        "~/Library/Caches/Mozilla.sccache"
       ]
     }
   },

@@ -4,6 +4,7 @@
     ../../modules/home-manager/files.nix
     ../../modules/home-manager/fish.nix
     ../../modules/home-manager/programs.nix
+    ../../modules/home-manager/cargo.nix
     ../../modules/home-manager/codex.nix
     ../../modules/home-manager/git.nix
     ../../modules/home-manager/fzf.nix

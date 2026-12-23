@@ -96,6 +96,7 @@
         codex = ./modules/home-manager/codex.nix;
         fzf = ./modules/home-manager/fzf.nix;
         nh = ./modules/home-manager/nh.nix;
+        cargo = ./modules/home-manager/cargo.nix;
         ruff = ./modules/home-manager/ruff.nix;
       };
       darwinModules = {
