@@ -28,6 +28,7 @@
     "nikitabobko/tap/aerospace"
     "obsidian"
     "ollama-app"
+    "rex-app"
     "thaw"
     "visual-studio-code"
     "wezterm@nightly"
